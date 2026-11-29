@@ -143,7 +143,7 @@ export function LoginForm() {
           initial={{ scale: 0.6, rotate: -12 }}
           animate={{ scale: 1, rotate: 0 }}
           transition={{ type: "spring", stiffness: 180, damping: 12 }}
-          className="mx-auto mb-4 h-28 w-28 overflow-hidden rounded-full bg-indigo-950 shadow-2xl shadow-amber-500/40 ring-4 ring-amber-300/80"
+          className="mx-auto mb-4 h-48 w-48 overflow-hidden"
         >
           <Image src="/brand/logo-maroon.svg" alt="Gita Mahotsav logo" width={1024} height={1024} className="h-full w-full object-cover" priority />
         </motion.div>

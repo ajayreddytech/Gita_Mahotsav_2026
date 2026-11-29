@@ -46,7 +46,7 @@ export function AppHeader({
             width={1024}
             height={1024}
             priority
-            className="h-14 w-14 shrink-0 rounded-full sm:h-20 sm:w-20"
+            className="h-20 w-20 shrink-0 sm:h-28 sm:w-28"
           />
           <span className="truncate text-sm font-semibold text-amber-100 sm:text-base">
             {title ?? "Gita Mahotsav"}
