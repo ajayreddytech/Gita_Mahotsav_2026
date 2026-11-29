@@ -11,7 +11,7 @@
 --   reminder_later     one email per volunteer whose shifts all start at 12:00
 --                      or later, sent at 7:00 AM on the day of the shift
 --   reminder_event     volunteers with no shift at all, sent at 7:00 AM on the
---                      gala day (the approved event email)
+--                      event day (the approved event email)
 --
 -- The schedule itself is computed in TypeScript (src/lib/email/plan.ts), so the
 -- old SQL reminder functions are removed here.

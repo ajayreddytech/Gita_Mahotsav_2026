@@ -1,6 +1,6 @@
 import type { Shift } from "@/lib/types";
 
-/** The gala is held in Toronto; all times are displayed in this zone. */
+/** The event is held in Toronto; all times are displayed in this zone. */
 export const EVENT_TZ = "America/Toronto";
 
 const time12 = new Intl.DateTimeFormat("en-CA", {

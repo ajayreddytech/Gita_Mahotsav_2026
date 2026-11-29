@@ -2,7 +2,7 @@ import { CalendarDays, MapPin } from "lucide-react";
 import { GlassCard } from "@/components/ui/glass-card";
 import { GALA_DATE, VENUE_ADDRESS, VENUE_NAME } from "@/lib/venue";
 
-/** Shows the gala date on top and the venue below. */
+/** Shows the event date on top and the venue below. */
 export function VenueCard() {
   return (
     <GlassCard className="flex flex-col gap-4 p-4 text-sm sm:flex-row sm:gap-8">

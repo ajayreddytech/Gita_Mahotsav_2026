@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { AmbientBackground } from "@/components/layout/ambient-background";
 import { PageSkeleton } from "@/components/layout/page-skeleton";
 import { DashboardClient } from "@/components/dashboard/dashboard-client";
+import { ConfidentialityGate } from "@/components/auth/confidentiality-gate";
 import type { Assignment, Department, Profile, Shift, ShiftCapacity } from "@/lib/types";
 
 export const metadata = { title: "Volunteer Dashboard" };
@@ -63,6 +64,11 @@ async function DashboardContent({
   if (!profile) {
     // Still no profile: sign this browser out automatically and clear its session cookies.
     redirect("/auth/reset?reason=profile");
+  }
+
+  // Private event: volunteers must accept the confidentiality agreement once before the dashboard opens.
+  if (!profile.confidentiality_accepted_at) {
+    return <ConfidentialityGate />;
   }
 
   const assignments = (assignmentRes.data ?? []) as Assignment[];

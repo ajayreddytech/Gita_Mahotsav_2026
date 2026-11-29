@@ -8,6 +8,8 @@ export interface Profile {
   role: Role;
   emergency_contact_name: string | null;
   emergency_contact_phone: string | null;
+  /** Set when the volunteer accepts the confidentiality agreement. Null = not yet. */
+  confidentiality_accepted_at: string | null;
   created_at: string;
 }
 

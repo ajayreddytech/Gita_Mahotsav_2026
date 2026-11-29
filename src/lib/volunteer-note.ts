@@ -4,7 +4,7 @@ import type { PlanShift } from "@/lib/email/plan";
 
 /**
  * Volunteers imported with a note (for example "9 AM to 12 AM") have no shift
- * bookings. The note holds their check-in and check-out times on the gala day.
+ * bookings. The note holds their check-in and check-out times on the event day.
  * These helpers turn that note into shift-like times, so the counts and the
  * email planner treat them as signed up for a shift.
  */
@@ -72,7 +72,7 @@ export function countSignedUp(
 }
 
 /**
- * The note as a shift on the gala day. An end time at or before the start
+ * The note as a shift on the event day. An end time at or before the start
  * (for example "12 AM") is read as the next morning. Returns [] if the note
  * cannot be read.
  */

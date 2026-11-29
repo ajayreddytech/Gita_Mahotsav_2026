@@ -148,12 +148,12 @@ export function LoginForm() {
           <Image src="/brand/gita-logo.png" alt="Gita Mahotsav logo" width={1024} height={1024} className="h-full w-full object-cover" priority />
         </motion.div>
         <p className="text-xs font-semibold uppercase tracking-[0.25em] text-amber-200">
-          Gita Mahotsav · Volunteers
+          Gita Mahotsav 2026
         </p>
         <h1 className="mt-2 text-2xl font-bold sm:text-3xl">
           <span className="text-shimmer">Gita Mahotsav Volunteer Dashboard</span>
         </h1>
-        <p className="mt-2 text-sm text-slate-300">Toronto · Saturday, December 5, 2026</p>
+        <p className="mt-2 text-sm text-slate-300">ISKCON Toronto · Saturday, December 5, 2026</p>
       </div>
 
       <GlassCard className="p-6 sm:p-8">

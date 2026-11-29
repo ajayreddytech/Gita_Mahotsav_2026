@@ -1,5 +1,5 @@
 -- ============================================================================
--- ISKCON 60 Gala Volunteer Shift Signup — initial schema
+-- Gita Mahotsav Volunteer Shift Signup — initial schema
 -- Run in Supabase SQL editor (or `supabase db push`).
 -- ============================================================================
 
@@ -351,7 +351,7 @@ end;
 $$;
 
 -- ---------------------------------------------------------------------------
--- Seed: the three gala departments
+-- Seed: the three event departments
 -- ---------------------------------------------------------------------------
 insert into public.departments (name, description)
 select * from (values

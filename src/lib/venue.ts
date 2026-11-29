@@ -6,8 +6,8 @@ export const GALA_DAY = "2026-12-05";
 export const VENUE_NAME = "ISKCON Toronto";
 export const VENUE_ADDRESS = "243 Avenue Rd, Toronto, ON M5R 2J6";
 
-/** Invite link for the volunteer WhatsApp group, shown on the Guidelines page. TODO: replace with the Gita Mahotsav group link. */
-export const WHATSAPP_GROUP_URL = "https://chat.whatsapp.com/HuLb7bS34P4A8s69lC3e4n";
+/** Invite link for the Gita Mahotsav 2026 volunteer WhatsApp group (used on the dashboard, in emails and on the confidentiality screen). */
+export const WHATSAPP_GROUP_URL = "https://chat.whatsapp.com/D0MlXqQRXgR4B22lVr5Pzg";
 
 /** Volunteer coordinators shown on the Guidelines page. */
 export const CONTACTS = [

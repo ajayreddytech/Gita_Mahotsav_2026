@@ -30,10 +30,10 @@ export interface RenderedEmail {
  * Wording and layout follow email-previews/1-morning-reminder.html. */
 
 /** Subject line of every email. */
-const SUBJECT = "Reminder: Your Upcoming Volunteer Shifts - Gita Mahotsav";
+const SUBJECT = "Reminder: Your Upcoming Volunteer Shifts - Gita Mahotsav 2026";
 
 /** Main heading of every email. */
-const GALA_TITLE = "Gita Mahotsav";
+const GALA_TITLE = "Gita Mahotsav 2026";
 const THANK_YOU = "Thank you for signing up for Gita Mahotsav. Your support is deeply appreciated.";
 const REMINDER_LINE = (many: boolean) => `This is a reminder of your upcoming volunteer ${many ? "shifts" : "shift"}.`;
 /** Shown instead of the shift cards when a volunteer has no shift yet. */
