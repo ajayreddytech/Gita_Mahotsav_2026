@@ -60,6 +60,17 @@ const SECTIONS = [
   },
 ];
 
+/** One accent colour per guideline card, so the cards are easy to tell apart. */
+const ACCENTS = [
+  { icon: "bg-rose-400/20 text-rose-200", card: "border-l-rose-400/70" },
+  { icon: "bg-sky-400/20 text-sky-200", card: "border-l-sky-400/70" },
+  { icon: "bg-emerald-400/20 text-emerald-200", card: "border-l-emerald-400/70" },
+  { icon: "bg-violet-400/20 text-violet-200", card: "border-l-violet-400/70" },
+  { icon: "bg-orange-400/20 text-orange-200", card: "border-l-orange-400/70" },
+  { icon: "bg-teal-400/20 text-teal-200", card: "border-l-teal-400/70" },
+  { icon: "bg-amber-400/20 text-amber-200", card: "border-l-amber-400/70" },
+];
+
 export function Expectations() {
   return (
     <div className="space-y-6">
@@ -84,9 +95,9 @@ export function Expectations() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.07 }}
             >
-              <GlassCard className="h-full bg-slate-900/70 p-6">
+              <GlassCard className={`h-full border-l-4 bg-slate-900/70 p-6 ${ACCENTS[i % ACCENTS.length].card}`}>
                 <div className="mb-4 flex items-center gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-400/20 text-amber-200">
+                  <span className={`flex h-10 w-10 items-center justify-center rounded-xl ${ACCENTS[i % ACCENTS.length].icon}`}>
                     <Icon className="h-5 w-5" />
                   </span>
                   <h3 className="text-base font-semibold text-amber-100">{section.title}</h3>
@@ -109,9 +120,9 @@ export function Expectations() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: SECTIONS.length * 0.07 }}
         >
-          <GlassCard className="flex h-full flex-col bg-slate-900/70 p-6">
+          <GlassCard className={`flex h-full flex-col border-l-4 bg-slate-900/70 p-6 ${ACCENTS[SECTIONS.length % ACCENTS.length].card}`}>
             <div className="mb-4 flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-400/20 text-amber-200">
+              <span className={`flex h-10 w-10 items-center justify-center rounded-xl ${ACCENTS[SECTIONS.length % ACCENTS.length].icon}`}>
                 <MessageCircle className="h-5 w-5" />
               </span>
               <h3 className="text-base font-semibold text-amber-100">Join our WhatsApp group</h3>

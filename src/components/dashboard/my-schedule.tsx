@@ -42,7 +42,7 @@ export function MySchedule({ shifts, departments, busy, onCancelRequest, onBrows
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_280px]">
-      <ol className="relative space-y-4 pl-6 sm:pl-8">
+      <ol className="relative space-y-4 border-l border-amber-300/50 pl-6 sm:pl-8">
         {sorted.map((shift, i) => {
           const dept = departments.find((d) => d.id === shift.department_id);
           return (
@@ -51,7 +51,7 @@ export function MySchedule({ shifts, departments, busy, onCancelRequest, onBrows
               initial={{ opacity: 0, x: -12 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: i * 0.06 }}
-              className="relative before:absolute before:-left-[25px] before:top-0 before:bottom-0 before:w-px before:bg-amber-300/50 sm:before:-left-[33px] first:before:top-8 last:before:bottom-auto last:before:h-8"
+              className="relative"
             >
               <span className="absolute -left-[33px] top-6 flex h-4 w-4 items-center justify-center rounded-full bg-amber-300 ring-4 ring-indigo-950 sm:-left-[41px]" />
               <GlassCard className="flex flex-col gap-4 bg-slate-900/70 p-5 sm:flex-row sm:items-center sm:justify-between">
