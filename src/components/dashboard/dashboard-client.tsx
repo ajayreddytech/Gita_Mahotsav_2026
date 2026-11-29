@@ -260,9 +260,9 @@ export function DashboardClient({
       >
         <SideNav tab={tab} onChange={setTab} selectedCount={draftShifts.length} />
 
-        <ProfileBar bookedCount={bookedShifts.length} />
+        <ProfileBar profile={profile} bookedCount={bookedShifts.length} />
 
-        <div className="mt-4">
+        <div className="mt-6">
           <AnimatePresence mode="wait">
             <motion.section
               key={tab}
@@ -272,27 +272,17 @@ export function DashboardClient({
               transition={{ duration: 0.22 }}
             >
               {tab === "schedule" && (
-                <>
-                  <div className="mb-6">
-                    <p className="text-sm font-semibold text-amber-200">
-                      Hare Krishna, {profile.full_name.trim() || "Volunteer"} 🙏
-                    </p>
-                    <h1 className="mt-1 text-xl font-bold sm:text-2xl">
-                      <span className="text-shimmer">Welcome to Gita Mahotsav Volunteer Dashboard</span>
-                    </h1>
-                  </div>
-                  <MySchedule
-                    shifts={bookedShifts}
-                    departments={deptList}
-                    busy={busy}
-                    onCancelRequest={setCancelTarget}
-                    onBrowse={() => setTab("catalog")}
-                    onSwitch={(shift) => {
-                      setSwitchFrom(shift);
-                      setTab("catalog");
-                    }}
-                  />
-                </>
+                <MySchedule
+                  shifts={bookedShifts}
+                  departments={deptList}
+                  busy={busy}
+                  onCancelRequest={setCancelTarget}
+                  onBrowse={() => setTab("catalog")}
+                  onSwitch={(shift) => {
+                    setSwitchFrom(shift);
+                    setTab("catalog");
+                  }}
+                />
               )}
               {tab === "catalog" && (
                 <>

@@ -13,4 +13,5 @@ export const WHATSAPP_GROUP_URL = "https://chat.whatsapp.com/D0MlXqQRXgR4B22lVr5
 export const CONTACTS = [
   { name: "Dayamayi Radha Devi Dasi", phone: "+1 416 830 0264" },
   { name: "Ajay Kumar Reddy", phone: "+1 437 973 6846" },
+  { name: "Milind Todur", phone: "+1 647 678 9862" },
 ];

@@ -5,7 +5,6 @@ import { Loader2, ShieldCheck } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
 import { GlassCard } from "@/components/ui/glass-card";
-import { WHATSAPP_GROUP_URL } from "@/lib/venue";
 
 /**
  * Shown once, after a volunteer signs in for the first time. The volunteer
@@ -51,17 +50,6 @@ export function ConfidentialityGate() {
           <p>
             By continuing, you agree not to share or discuss the event details, schedules, venue
             arrangements, or other volunteers&apos; information with anyone outside the volunteer team.
-          </p>
-          <p>
-            Please also join the volunteer WhatsApp group:{" "}
-            <a
-              href={WHATSAPP_GROUP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-amber-300 underline underline-offset-2"
-            >
-              Join the WhatsApp group
-            </a>
           </p>
         </div>
 

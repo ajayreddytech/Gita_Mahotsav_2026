@@ -20,16 +20,16 @@ const SECTIONS = [
     items: [
       "Some services involve lifting, moving, and stacking tables, chairs, and other items.",
       "Please do not drag or drop any items in the hall, as this can damage the floors.",
-      "If you need help, please ask for assistance, or lift one item at a time.",
+      "If you need help, please ask for assistance, or please lift one item at a time.",
     ],
   },
   {
     icon: Clock3,
-    title: "Punctuality & Check-In",
+    title: "Punctuality, Check-In & Check-Out",
     items: [
       "Please arrive at least 15 minutes before your shift.",
-      "Please check in with the volunteer coordinator when you arrive for your shift.",
-      "Please check out with the volunteer coordinator when you leave after completing your shift.",
+      "Please check-in with the volunteer coordinator when you arrive for your shift.",
+      "Please check-out with the volunteer coordinator when you leave after completing your shift.",
       "Last-minute cancellations are treated as such, unless they are due to an emergency.",
     ],
   },
@@ -38,7 +38,7 @@ const SECTIONS = [
     title: "Food Service & Prasadam",
     items: [
       "Volunteers serving or handling food must follow the highest standards of cleanliness, and must wear gloves and a hairnet.",
-      "Volunteer prasadam will be arranged at the venue. Your volunteer coordinator will share the details.",
+      "For all volunteers, lunch prasadam, snacks and dinner prasadam are all included.",
     ],
   },
   {
@@ -131,8 +131,8 @@ export function Expectations() {
                 <Image
                   src="/brand/whatsapp-qr.png"
                   alt="QR code to join the volunteer WhatsApp group"
-                  width={601}
-                  height={569}
+                  width={647}
+                  height={601}
                   className="h-auto w-36"
                 />
               </div>
@@ -152,6 +152,9 @@ export function Expectations() {
       <GlassCard className="bg-slate-900/70 p-6 sm:p-8">
         <h2 className="text-base font-semibold text-amber-100">Need help?</h2>
         <p className="mt-1 text-sm text-slate-200">Please call or text one of our volunteer coordinators.</p>
+        <p className="mt-2 text-sm text-slate-200">
+          If you have any special requests or accommodation needs, please let your volunteer coordinator know beforehand.
+        </p>
         <ul className="mt-4 grid gap-3 sm:grid-cols-2">
           {CONTACTS.map((c) => (
             <li key={c.name}>
