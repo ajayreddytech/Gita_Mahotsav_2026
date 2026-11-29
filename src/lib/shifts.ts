@@ -44,6 +44,18 @@ export function formatDay(iso: string): string {
   return dayFmt.format(new Date(iso));
 }
 
+const dayLongFmt = new Intl.DateTimeFormat("en-CA", {
+  weekday: "long",
+  month: "long",
+  day: "numeric",
+  timeZone: EVENT_TZ,
+});
+
+/** "Saturday, December 5" */
+export function formatDayLong(iso: string): string {
+  return dayLongFmt.format(new Date(iso));
+}
+
 /** "4h", "3h 30m" */
 export function formatDuration(start: string, end: string): string {
   const minutes = Math.round(

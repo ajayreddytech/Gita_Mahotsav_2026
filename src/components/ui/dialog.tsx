@@ -18,6 +18,7 @@ export function Dialog({
   children,
   className,
   dismissible = true,
+  centered = false,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -26,6 +27,8 @@ export function Dialog({
   children: React.ReactNode;
   className?: string;
   dismissible?: boolean;
+  /** Centres the title and description, with the close button kept at the top right. */
+  centered?: boolean;
 }) {
   return (
     <DialogPrimitive.Root open={open} onOpenChange={dismissible ? onOpenChange : undefined}>
@@ -53,7 +56,12 @@ export function Dialog({
                   className,
                 )}
               >
-                <div className="flex items-start justify-between gap-4 border-b border-white/5 p-5">
+                <div
+                  className={cn(
+                    "flex items-start justify-between gap-4 border-b border-white/5 p-5",
+                    centered && "relative justify-center text-center",
+                  )}
+                >
                   <div>
                     <DialogPrimitive.Title className="font-display text-lg font-semibold text-amber-100">
                       {title}
@@ -67,7 +75,10 @@ export function Dialog({
                   {dismissible && (
                     <DialogPrimitive.Close
                       aria-label="Close"
-                      className="rounded-lg p-1.5 text-slate-400 transition hover:bg-white/5 hover:text-white"
+                      className={cn(
+                        "rounded-lg p-1.5 text-slate-400 transition hover:bg-white/5 hover:text-white",
+                        centered && "absolute right-3 top-3",
+                      )}
                     >
                       <X className="h-4 w-4" />
                     </DialogPrimitive.Close>

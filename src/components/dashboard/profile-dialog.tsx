@@ -62,7 +62,7 @@ function ProfileForm({
     e.preventDefault();
     if (!fullName.trim()) return setError("Please enter your full name.");
     if (!isCanadianPhone(phone)) {
-      return setError("Please enter a 10-digit Canadian phone number.");
+      return setError("Please enter a valid 10-digit Canadian phone number, for example +1 416 555 0123.");
     }
     setError(null);
     setSaving(true);

@@ -19,7 +19,11 @@ export function formatCanadianPhone(value: string): string {
   return out;
 }
 
-/** True when the phone holds exactly 10 Canadian digits. */
+/**
+ * True when the phone is a valid Canadian (North American) number: 10 digits, where the
+ * area code and the exchange (the next three digits) each start with 2-9.
+ */
 export function isCanadianPhone(value: string): boolean {
-  return value.replace(/\D/g, "").replace(/^1/, "").length === 10;
+  const digits = value.replace(/\D/g, "").replace(/^1/, "");
+  return /^[2-9]\d{2}[2-9]\d{6}$/.test(digits);
 }
