@@ -36,7 +36,7 @@ export function ConfidentialityGate() {
   return (
     <div className="relative z-10 mx-auto flex min-h-dvh w-full max-w-xl items-center px-4 py-10">
       <GlassCard className="w-full p-6 sm:p-8">
-        <div className="mb-4 flex items-center gap-3">
+        <div className="mb-4 flex flex-col items-center gap-2 text-center sm:flex-row sm:gap-3 sm:text-left">
           <ShieldCheck className="h-8 w-8 text-amber-300" aria-hidden />
           <h1 className="text-xl font-bold sm:text-2xl">Volunteer Confidentiality Agreement</h1>
         </div>
