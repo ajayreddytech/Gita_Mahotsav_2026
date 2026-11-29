@@ -44,12 +44,9 @@ export function ConfidentialityGate() {
 
         <div className="space-y-3 text-sm leading-relaxed text-slate-200">
           <p>
-            Gita Mahotsav 2026 is a <strong>private event</strong>. Volunteers have been asked to keep
-            its details confidential.
-          </p>
-          <p>
-            Please keep this confidential. It is a closed event, and we are personally hand-picking
-            and inviting only the best crew.
+            Gita Mahotsav 2026 is a <strong>private, closed event</strong> hosted by some of the
+            distinguished delegates at the temple. We are personally inviting only the best crew, and volunteers are
+            kindly asked to keep its details <strong>highly confidential</strong>.
           </p>
           <p>
             By continuing, you agree not to share or discuss the event details, schedules, venue
@@ -78,8 +75,8 @@ export function ConfidentialityGate() {
               required
             />
             <span>
-              I understand this is a private event, and I agree to keep its details confidential and
-              not discuss them with anybody else.
+              I understand this is a private, closed event, and I agree to keep its details highly
+              confidential and not discuss them with anybody else.
             </span>
           </label>
 
