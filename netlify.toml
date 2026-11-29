@@ -1,5 +1,6 @@
 # Supabase URL and publishable (anon) key are public by design: Next.js embeds NEXT_PUBLIC_*
 # values in the browser bundle. SITE_URL is the public site address used in email links.
+# EMAIL_FROM_NAME is the public sender display name (e.g. "Gita Mahotsav Volunteers"), not a secret.
 # Tell Netlify's secrets scanner to ignore only these keys. Keep the scanner on for everything else.
 [build.environment]
-  SECRETS_SCAN_OMIT_KEYS = "NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_SUPABASE_ANON_KEY,SITE_URL"
+  SECRETS_SCAN_OMIT_KEYS = "NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_SUPABASE_ANON_KEY,SITE_URL,EMAIL_FROM_NAME"
