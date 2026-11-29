@@ -41,7 +41,7 @@ export function AppHeader({
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <Link href="/dashboard" className="flex min-w-0 items-center gap-3">
           <Image
-            src="/brand/gita-logo.png"
+            src="/brand/logo-maroon.svg"
             alt="Gita Mahotsav logo"
             width={1024}
             height={1024}

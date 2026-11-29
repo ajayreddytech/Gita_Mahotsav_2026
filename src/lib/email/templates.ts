@@ -69,7 +69,7 @@ const SANS = "Arial, Helvetica, sans-serif";
 const SITE = (process.env.SITE_URL ?? "").replace(/\/$/, "");
 const DASHBOARD_URL = `${SITE}/dashboard`;
 const GUIDELINES_URL = `${SITE}/dashboard?tab=guidelines`;
-const LOGO_URL = `${SITE}/brand/gita-logo.png`;
+const LOGO_URL = `${SITE}/brand/logo-maroon.png`;
 
 function esc(value: string): string {
   return value

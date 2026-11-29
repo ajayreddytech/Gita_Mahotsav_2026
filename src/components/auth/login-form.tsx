@@ -4,7 +4,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
-import { KeyRound, Loader2, Mail, Sparkles } from "lucide-react";
+import { Loader2, Mail, Sparkles } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input, Label } from "@/components/ui/input";
@@ -145,7 +145,7 @@ export function LoginForm() {
           transition={{ type: "spring", stiffness: 180, damping: 12 }}
           className="mx-auto mb-4 h-28 w-28 overflow-hidden rounded-full bg-indigo-950 shadow-2xl shadow-amber-500/40 ring-4 ring-amber-300/80"
         >
-          <Image src="/brand/gita-logo.png" alt="Gita Mahotsav logo" width={1024} height={1024} className="h-full w-full object-cover" priority />
+          <Image src="/brand/logo-maroon.svg" alt="Gita Mahotsav logo" width={1024} height={1024} className="h-full w-full object-cover" priority />
         </motion.div>
         <p className="text-xs font-semibold uppercase tracking-[0.25em] text-amber-200">
           Gita Mahotsav 2026
@@ -169,9 +169,6 @@ export function LoginForm() {
               noValidate
             >
               <div className="text-center">
-                <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-300">
-                  <KeyRound className="h-7 w-7" />
-                </div>
                 <h2 className="text-lg font-semibold text-white">Enter your 6-digit code</h2>
                 <p className="mt-2 text-sm text-slate-300">
                   We emailed a code to <span className="break-all text-amber-200">{email}</span>. Enter it
