@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Clock3, HeartHandshake, MessageCircle, Phone, Shirt, ShieldCheck, Sparkles, UtensilsCrossed } from "lucide-react";
 import { GlassCard } from "@/components/ui/glass-card";
 import { CONTACTS, WHATSAPP_GROUP_URL } from "@/lib/venue";
+import { VenueCard } from "./venue-card";
 
 const SECTIONS = [
   {
@@ -63,6 +64,8 @@ export function Expectations() {
           <h2 className="text-xl font-bold text-white">Volunteer Guidelines</h2>
         </div>
       </GlassCard>
+
+      <VenueCard />
 
       <div className="grid gap-5 md:grid-cols-2">
         {SECTIONS.map((section, i) => {

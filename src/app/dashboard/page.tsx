@@ -66,8 +66,11 @@ async function DashboardContent({
     redirect("/auth/reset?reason=profile");
   }
 
-  // Private event: volunteers must accept the confidentiality agreement once before the dashboard opens.
-  if (!profile.confidentiality_accepted_at) {
+  // Private event: volunteers must accept the confidentiality agreement at every sign-in before the
+  // dashboard opens. An acceptance counts only if it happened after the latest sign-in.
+  const acceptedAt = profile.confidentiality_accepted_at ? new Date(profile.confidentiality_accepted_at).getTime() : 0;
+  const signedInAt = user.last_sign_in_at ? new Date(user.last_sign_in_at).getTime() : 0;
+  if (!acceptedAt || acceptedAt < signedInAt) {
     return <ConfidentialityGate />;
   }
 

@@ -17,7 +17,6 @@ import { SideNav, type TabId } from "./side-nav";
 import { ShiftCatalog } from "./shift-catalog";
 import { MySchedule } from "./my-schedule";
 import { Expectations } from "./expectations";
-import { VenueCard } from "./venue-card";
 import { EmergencyCancelDialog } from "./emergency-cancel-dialog";
 import { ProfileDialog } from "./profile-dialog";
 
@@ -261,13 +260,9 @@ export function DashboardClient({
       >
         <SideNav tab={tab} onChange={setTab} selectedCount={draftShifts.length} />
 
-        <ProfileBar profile={profile} bookedCount={bookedShifts.length} />
+        <ProfileBar bookedCount={bookedShifts.length} />
 
-        <div className="mt-6">
-          <VenueCard />
-        </div>
-
-        <div className="mt-6">
+        <div className="mt-4">
           <AnimatePresence mode="wait">
             <motion.section
               key={tab}
