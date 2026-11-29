@@ -10,7 +10,7 @@ const SECTIONS = [
     icon: Shirt,
     title: "Dress Code",
     items: [
-      "The dress code is black tie, Indian formal, or devotional attire.",
+      "The dress code is formal or devotional attire.",
       "Volunteers should come in the dress code of the event for their shift.",
     ],
   },
@@ -39,6 +39,13 @@ const SECTIONS = [
     items: [
       "Volunteers serving or handling food must follow the highest standards of cleanliness, and must wear gloves and a hairnet.",
       "Volunteer prasadam will be arranged at the venue. Your volunteer coordinator will share the details.",
+    ],
+  },
+  {
+    icon: ShieldCheck,
+    title: "Confidentiality Agreement",
+    items: [
+      "Keep all event details highly confidential, and do not share them outside the volunteer team.",
     ],
   },
   {

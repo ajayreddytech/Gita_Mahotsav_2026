@@ -172,7 +172,7 @@ export function LoginForm() {
                 <h2 className="text-lg font-semibold text-white">Enter your 6-digit code</h2>
                 <p className="mt-2 text-sm text-slate-300">
                   We emailed a code to <span className="break-all text-amber-200">{email}</span>. Enter it
-                  here on any device.
+                  here on any device. Can&apos;t see it? Check your spam folder.
                 </p>
               </div>
 
@@ -291,7 +291,7 @@ export function LoginForm() {
               </Button>
 
               <p className="text-center text-xs text-slate-500">
-                No password needed. We will email you a 6-digit code.
+                No password needed. We will email you a 6-digit code. Check your spam folder if it does not arrive.
               </p>
             </motion.form>
           )}

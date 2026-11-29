@@ -39,7 +39,7 @@ export function ConfidentialityGate() {
       <GlassCard className="w-full p-6 sm:p-8">
         <div className="mb-4 flex items-center gap-3">
           <ShieldCheck className="h-8 w-8 text-amber-300" aria-hidden />
-          <h1 className="text-xl font-bold sm:text-2xl">Private event: confidentiality</h1>
+          <h1 className="text-xl font-bold sm:text-2xl">Volunteer Confidentiality Agreement</h1>
         </div>
 
         <div className="space-y-3 text-sm leading-relaxed text-slate-200">

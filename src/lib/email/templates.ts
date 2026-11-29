@@ -41,7 +41,7 @@ const NO_SHIFT_LINE =
   "We noticed that you have not yet chosen your roles or departments. Please note that role assignments close tonight. If you haven't done so yet, please sign in to the volunteer dashboard and select your preferred roles and departments.";
 const PREPARE =
   "Please join the WhatsApp group if you are not already, and please read the volunteer guidelines before checking in. Please arrive at least 15 minutes early before your shift starts.";
-const DRESS_CODE = "Black Tie / Formal / Indian Devotional / Festival Attire.";
+const DRESS_CODE = "Formal or Devotional Attire.";
 
 /* Email palette: light and warm, with deep maroon and saffron accents. Chosen for
  * clear reading in every mail app; it does not follow the web app's colours. */

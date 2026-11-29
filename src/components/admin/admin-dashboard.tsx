@@ -14,7 +14,6 @@ import {
   Pencil,
   Plus,
   RefreshCw,
-  RotateCcw,
   Trash2,
   Users,
   Workflow,
@@ -91,8 +90,6 @@ export function AdminDashboard(props: Props) {
   const [deleteTarget, setDeleteTarget] = useState<DeleteTarget | null>(null);
   const [deleting, setDeleting] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
-  const [resetOpen, setResetOpen] = useState(false);
-  const [resetting, setResetting] = useState(false);
   const [unbookedOpen, setUnbookedOpen] = useState(false);
   const [unbookedLoading, setUnbookedLoading] = useState(false);
   const [unbooked, setUnbooked] = useState<UnbookedVolunteer[]>([]);
@@ -212,24 +209,6 @@ export function AdminDashboard(props: Props) {
     setRefreshing(true);
     await Promise.all([reloadStructure(), loadAttendance(), refreshCapacity()]);
     setRefreshing(false);
-  }
-
-  /** Removes every volunteer booking so each shift is back to its full capacity. */
-  async function resetAllFillings() {
-    setResetting(true);
-    const { error } = await createClient()
-      .from("shift_assignments")
-      .delete()
-      .not("id", "is", null);
-    setResetting(false);
-
-    if (error) {
-      toast.error("Could not reset the shift fillings.", { description: error.message });
-      return;
-    }
-    toast.success("All shift fillings have been reset to zero");
-    setResetOpen(false);
-    await Promise.all([loadAttendance(), refreshCapacity()]);
   }
 
   /* ---------- derived data ---------- */
@@ -359,20 +338,17 @@ export function AdminDashboard(props: Props) {
           <h1 className="mt-1 text-2xl font-bold text-white sm:text-3xl">Event attendance overview</h1>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button variant="ghost" size="md" onClick={() => void refreshAll()} disabled={refreshing}>
-            <RefreshCw className={cn("h-4 w-4", refreshing && "animate-spin")} /> Refresh
+          <Button variant="ghost" size="icon" onClick={() => void refreshAll()} disabled={refreshing} aria-label="Refresh" title="Refresh">
+            <RefreshCw className={cn("h-4 w-4", refreshing && "animate-spin")} />
           </Button>
           <Button variant="outline" size="md" onClick={exportCsv}>
-            <Download className="h-4 w-4" /> Export CSV
+            <Download className="h-4 w-4" /> CSV
           </Button>
           <Button variant="outline" size="md" onClick={() => setWhatsAppOpen(true)}>
-            <MessageCircle className="h-4 w-4" /> WhatsApp messages
+            <MessageCircle className="h-4 w-4" /> WhatsApp
           </Button>
           <Button variant="outline" size="md" onClick={() => setWhatsAppNoShiftsOpen(true)}>
-            <MessageCircle className="h-4 w-4" /> WhatsApp: no shifts
-          </Button>
-          <Button variant="danger" size="md" disabled title="Disabled for safety" onClick={() => setResetOpen(true)}>
-            <RotateCcw className="h-4 w-4" /> Reset all fillings
+            <MessageCircle className="h-4 w-4" /> No shifts
           </Button>
           <Button size="md" onClick={() => setShiftDialog({ open: true, shift: null })}>
             <Plus className="h-4 w-4" /> New shift
@@ -756,28 +732,6 @@ export function AdminDashboard(props: Props) {
         department={deptDialog.dept}
         onSaved={() => void reloadStructure()}
       />
-
-      <Dialog
-        open={resetOpen}
-        onOpenChange={(open) => !resetting && setResetOpen(open)}
-        title="Reset all shift fillings?"
-      >
-        <div className="space-y-5">
-          <p className="text-sm leading-relaxed text-slate-300">
-            Every volunteer booking on every shift will be removed, and all shifts will show their full capacity
-            again. Volunteers are not notified automatically. <span className="text-rose-300">This cannot be undone.</span>
-          </p>
-          <div className="flex justify-end gap-2">
-            <Button variant="ghost" onClick={() => setResetOpen(false)} disabled={resetting}>
-              Cancel
-            </Button>
-            <Button variant="danger" onClick={() => void resetAllFillings()} disabled={resetting}>
-              {resetting ? <Loader2 className="h-4 w-4 animate-spin" /> : <RotateCcw className="h-4 w-4" />}
-              Reset to zero
-            </Button>
-          </div>
-        </div>
-      </Dialog>
 
       <Dialog
         open={!!deleteTarget}

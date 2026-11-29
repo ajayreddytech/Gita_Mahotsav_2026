@@ -272,17 +272,27 @@ export function DashboardClient({
               transition={{ duration: 0.22 }}
             >
               {tab === "schedule" && (
-                <MySchedule
-                  shifts={bookedShifts}
-                  departments={deptList}
-                  busy={busy}
-                  onCancelRequest={setCancelTarget}
-                  onBrowse={() => setTab("catalog")}
-                  onSwitch={(shift) => {
-                    setSwitchFrom(shift);
-                    setTab("catalog");
-                  }}
-                />
+                <>
+                  <div className="mb-6">
+                    <p className="text-sm font-semibold text-amber-200">
+                      Hare Krishna, {profile.full_name.trim() || "Volunteer"} 🙏
+                    </p>
+                    <h1 className="mt-1 text-xl font-bold sm:text-2xl">
+                      <span className="text-shimmer">Welcome to Gita Mahotsav Volunteer Dashboard</span>
+                    </h1>
+                  </div>
+                  <MySchedule
+                    shifts={bookedShifts}
+                    departments={deptList}
+                    busy={busy}
+                    onCancelRequest={setCancelTarget}
+                    onBrowse={() => setTab("catalog")}
+                    onSwitch={(shift) => {
+                      setSwitchFrom(shift);
+                      setTab("catalog");
+                    }}
+                  />
+                </>
               )}
               {tab === "catalog" && (
                 <>
