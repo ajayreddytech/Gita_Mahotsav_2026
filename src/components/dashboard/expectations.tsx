@@ -7,6 +7,13 @@ import { VenueCard } from "./venue-card";
 
 const SECTIONS = [
   {
+    icon: ShieldCheck,
+    title: "Confidentiality Agreement",
+    items: [
+      "Keep all event details highly confidential, and do not share them outside the volunteer team.",
+    ],
+  },
+  {
     icon: Shirt,
     title: "Dress Code",
     items: [
@@ -42,13 +49,6 @@ const SECTIONS = [
     ],
   },
   {
-    icon: ShieldCheck,
-    title: "Confidentiality Agreement",
-    items: [
-      "Keep all event details highly confidential, and do not share them outside the volunteer team.",
-    ],
-  },
-  {
     icon: Sparkles,
     title: "Conduct & Belongings",
     items: [
@@ -64,7 +64,7 @@ export function Expectations() {
   return (
     <div className="space-y-6">
       <GlassCard className="bg-slate-900/70 p-6 sm:p-8">
-        <div className="flex items-center gap-4">
+        <div className="flex items-center justify-center gap-4 text-center">
           <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-300 to-orange-600 text-slate-950">
             <HeartHandshake className="h-6 w-6" />
           </div>

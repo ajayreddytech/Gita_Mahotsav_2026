@@ -88,6 +88,14 @@ export function DashboardClient({
       if (!sel.error && sel.data) setDraft(new Set(sel.data.map((r) => r.shift_id as string)));
       if (!asg.error && asg.data) setMySet(new Set(asg.data.map((r) => r.shift_id as string)));
     }
+    // Private broadcast from the database (migration 0013): reliable across devices.
+    const broadcast = supabase
+      .channel(`my-shifts:${profile.id}`, { config: { private: true } })
+      .on("broadcast", { event: "my_shifts_changed" }, () => void reloadMine())
+      .subscribe((status, err) => {
+        if (status !== "SUBSCRIBED") console.warn("[live] my shifts broadcast:", status, err ?? "");
+      });
+
     const channel = supabase
       .channel(`my-shifts-${profile.id}`)
       .on(
@@ -100,8 +108,12 @@ export function DashboardClient({
         { event: "*", schema: "public", table: "shift_assignments", filter: `user_id=eq.${profile.id}` },
         () => void reloadMine(),
       )
-      .subscribe();
+      .subscribe((status, err) => {
+        if (status !== "SUBSCRIBED") console.warn("[live] my shifts channel:", status, err ?? "");
+      });
+
     return () => {
+      void supabase.removeChannel(broadcast);
       void supabase.removeChannel(channel);
     };
   }, [profile.id]);
